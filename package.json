@@ -1,0 +1,15 @@
+{
+  "name": "software-license-key-vault",
+  "version": "1.0.0",
+  "description": "A full-stack web application for managing and allocating software licenses across university departments.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.22.5",
+    "sql.js": "^1.10.3"
+  }
+}

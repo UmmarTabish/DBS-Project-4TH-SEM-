@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Software License Key Vault — 17-table university license management system." />
+  <title>Software License Key Vault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Software License Key Vault</h1>
+    <p>University of Engineering and Technology, Taxila</p>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav id="tab-nav">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="register">Register</button>
+    <button class="tab" data-tab="allocate">Allocate</button>
+    <button class="tab" data-tab="users">Users</button>
+    <button class="tab" data-tab="hardware">Hardware</button>
+    <button class="tab" data-tab="logs">Logs &amp; Requests</button>
+  </nav>
+
+  <main>
+
+    <!-- ═══════ TAB: DASHBOARD ═══════ -->
+    <section class="tab-content active" id="tab-dashboard">
+      <div class="section-box">
+        <div class="section-header">
+          <h2>Allocation Dashboard</h2>
+          <button class="btn-outline" id="btn-refresh">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Department</th>
+                <th>Software</th>
+                <th>License Key</th>
+                <th>Type</th>
+                <th>Vendor</th>
+                <th>Seats</th>
+                <th>Expiry</th>
+                <th>Status</th>
+                <th>Allocated On</th>
+                <th>Total Cost</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-body">
+              <tr><td colspan="11" class="empty">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ TAB: REGISTER ═══════ -->
+    <section class="tab-content" id="tab-register">
+      <div class="forms-row">
+
+        <!-- Department -->
+        <div class="form-box">
+          <h2>Add Department</h2>
+          <form id="form-department">
+            <label for="dept-name">Name *</label>
+            <input type="text" id="dept-name" required />
+            <label for="dept-code">Code</label>
+            <input type="text" id="dept-code" placeholder="e.g. CS" />
+            <label for="dept-head">Head</label>
+            <input type="text" id="dept-head" />
+            <label for="dept-building">Building</label>
+            <input type="text" id="dept-building" />
+            <label for="dept-floor">Floor</label>
+            <input type="number" id="dept-floor" />
+            <label for="dept-budget">Annual SW Budget</label>
+            <input type="number" id="dept-budget" step="0.01" />
+            <button type="submit">Add Department</button>
+          </form>
+        </div>
+
+        <!-- Software -->
+        <div class="form-box">
+          <h2>Add Software</h2>
+          <form id="form-software">
+            <label for="sw-name">Name *</label>
+            <input type="text" id="sw-name" required />
+            <label for="sw-category">Category</label>
+            <input type="text" id="sw-category" />
+            <label for="sw-version">Version</label>
+            <input type="text" id="sw-version" />
+            <label for="sw-platform">Platform</label>
+            <select id="sw-platform">
+              <option value="">-- Select --</option>
+              <option>Windows</option>
+              <option>Linux</option>
+              <option>macOS</option>
+              <option>Cross-platform</option>
+            </select>
+            <button type="submit">Add Software</button>
+          </form>
+        </div>
+
+        <!-- Vendor -->
+        <div class="form-box">
+          <h2>Add Vendor</h2>
+          <form id="form-vendor">
+            <label for="ven-name">Vendor Name *</label>
+            <input type="text" id="ven-name" required />
+            <label for="ven-contact">Contact Person</label>
+            <input type="text" id="ven-contact" />
+            <label for="ven-email">Email</label>
+            <input type="email" id="ven-email" />
+            <label for="ven-country">Country</label>
+            <input type="text" id="ven-country" />
+            <button type="submit">Add Vendor</button>
+          </form>
+        </div>
+
+        <!-- License -->
+        <div class="form-box">
+          <h2>Add License</h2>
+          <form id="form-license">
+            <label for="lic-software">Software *</label>
+            <select id="lic-software" required><option value="">--</option></select>
+            <label for="lic-vendor">Vendor</label>
+            <select id="lic-vendor"><option value="">-- None --</option></select>
+            <label for="lic-key">License Key *</label>
+            <input type="text" id="lic-key" required />
+            <label for="lic-type">License Type</label>
+            <select id="lic-type">
+              <option value="">--</option>
+              <option>Perpetual</option>
+              <option>Subscription</option>
+              <option>Trial</option>
+              <option>Academic</option>
+              <option>Volume</option>
+              <option>OEM</option>
+            </select>
+            <div class="form-row">
+              <div>
+                <label for="lic-seats">Seats</label>
+                <input type="number" id="lic-seats" />
+              </div>
+              <div>
+                <label for="lic-cost">Cost/Seat</label>
+                <input type="number" id="lic-cost" step="0.01" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="lic-purchase">Purchase Date</label>
+                <input type="date" id="lic-purchase" />
+              </div>
+              <div>
+                <label for="lic-expiry">Expiry Date</label>
+                <input type="date" id="lic-expiry" />
+              </div>
+            </div>
+            <label for="lic-status">Status</label>
+            <select id="lic-status">
+              <option>Active</option>
+              <option>Expired</option>
+            </select>
+            <button type="submit">Add License</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════ TAB: ALLOCATE ═══════ -->
+    <section class="tab-content" id="tab-allocate">
+      <div class="forms-row">
+        <div class="form-box form-box-highlight">
+          <h2>Allocate License to Department</h2>
+          <form id="form-allocate">
+            <label for="alloc-license">License *</label>
+            <select id="alloc-license" required><option value="">--</option></select>
+            <label for="alloc-dept">Department *</label>
+            <select id="alloc-dept" required><option value="">--</option></select>
+            <label for="alloc-admin">Allocated By (Admin)</label>
+            <select id="alloc-admin"><option value="">-- None --</option></select>
+            <label for="alloc-seats">Seats to Allocate</label>
+            <input type="number" id="alloc-seats" value="1" min="1" />
+            <button type="submit" class="btn-green">Allocate</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ TAB: USERS ═══════ -->
+    <section class="tab-content" id="tab-users">
+      <div class="forms-row">
+
+        <!-- Admin User -->
+        <div class="form-box">
+          <h2>Add Admin User</h2>
+          <form id="form-admin">
+            <label for="adm-username">Username *</label>
+            <input type="text" id="adm-username" required />
+            <label for="adm-password">Password Hash *</label>
+            <input type="text" id="adm-password" required placeholder="placeholder_hash" />
+            <label for="adm-name">Full Name</label>
+            <input type="text" id="adm-name" />
+            <label for="adm-email">Email</label>
+            <input type="email" id="adm-email" />
+            <label for="adm-dept">Department</label>
+            <select id="adm-dept"><option value="">-- None --</option></select>
+            <label for="adm-role">Role</label>
+            <select id="adm-role">
+              <option>Viewer</option>
+              <option>DeptAdmin</option>
+              <option>SuperAdmin</option>
+            </select>
+            <button type="submit">Add Admin</button>
+          </form>
+        </div>
+
+        <!-- End User -->
+        <div class="form-box">
+          <h2>Add End User</h2>
+          <form id="form-enduser">
+            <label for="eu-name">Full Name *</label>
+            <input type="text" id="eu-name" required />
+            <label for="eu-email">Email</label>
+            <input type="email" id="eu-email" />
+            <label for="eu-dept">Department</label>
+            <select id="eu-dept"><option value="">-- None --</option></select>
+            <label for="eu-desig">Designation</label>
+            <select id="eu-desig">
+              <option value="">--</option>
+              <option>Faculty</option>
+              <option>Staff</option>
+              <option>Student</option>
+              <option>LabTech</option>
+            </select>
+            <label for="eu-empid">Employee ID</label>
+            <input type="text" id="eu-empid" />
+            <button type="submit">Add End User</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Users Table -->
+      <div class="section-box">
+        <h2>Admin Users</h2>
+        <div class="table-wrap"><table><thead><tr>
+          <th>ID</th><th>Username</th><th>Full Name</th><th>Email</th><th>Department</th><th>Role</th><th>Active</th>
+        </tr></thead><tbody id="admin-body"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody></table></div>
+      </div>
+
+      <!-- End Users Table -->
+      <div class="section-box">
+        <h2>End Users</h2>
+        <div class="table-wrap"><table><thead><tr>
+          <th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Employee ID</th><th>Active</th>
+        </tr></thead><tbody id="enduser-body"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ═══════ TAB: HARDWARE ═══════ -->
+    <section class="tab-content" id="tab-hardware">
+      <div class="forms-row">
+        <div class="form-box">
+          <h2>Add Hardware</h2>
+          <form id="form-hardware">
+            <label for="hw-name">Name *</label>
+            <input type="text" id="hw-name" required />
+            <label for="hw-type">Type</label>
+            <select id="hw-type">
+              <option value="">--</option>
+              <option>Server</option>
+              <option>Workstation</option>
+              <option>GPU_Node</option>
+              <option>Network_Device</option>
+              <option>Peripheral</option>
+            </select>
+            <label for="hw-dept">Department</label>
+            <select id="hw-dept"><option value="">-- None --</option></select>
+            <label for="hw-serial">Serial No</label>
+            <input type="text" id="hw-serial" />
+            <label for="hw-model">Model</label>
+            <input type="text" id="hw-model" />
+            <label for="hw-manufacturer">Manufacturer</label>
+            <input type="text" id="hw-manufacturer" />
+            <div class="form-row">
+              <div><label for="hw-ram">RAM (GB)</label><input type="number" id="hw-ram" /></div>
+              <div><label for="hw-storage">Storage (GB)</label><input type="number" id="hw-storage" /></div>
+              <div><label for="hw-cpu">CPU Cores</label><input type="number" id="hw-cpu" /></div>
+            </div>
+            <label for="hw-ip">IP Address</label>
+            <input type="text" id="hw-ip" />
+            <button type="submit">Add Hardware</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h2>Hardware Inventory</h2>
+        <div class="table-wrap"><table><thead><tr>
+          <th>ID</th><th>Name</th><th>Type</th><th>Department</th><th>Model</th><th>Manufacturer</th><th>RAM</th><th>Storage</th><th>CPU</th><th>GPU</th><th>IP</th><th>Status</th>
+        </tr></thead><tbody id="hardware-body"><tr><td colspan="12" class="empty">Loading...</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ═══════ TAB: LOGS & REQUESTS ═══════ -->
+    <section class="tab-content" id="tab-logs">
+
+      <!-- Renewal Request Form -->
+      <div class="forms-row">
+        <div class="form-box">
+          <h2>Submit Renewal Request</h2>
+          <form id="form-renewal">
+            <label for="ren-license">License *</label>
+            <select id="ren-license" required><option value="">--</option></select>
+            <label for="ren-admin">Requested By (Admin) *</label>
+            <select id="ren-admin" required><option value="">--</option></select>
+            <label for="ren-date">Required By Date</label>
+            <input type="date" id="ren-date" />
+            <label for="ren-cost">Estimated Cost</label>
+            <input type="number" id="ren-cost" step="0.01" />
+            <label for="ren-justify">Justification</label>
+            <textarea id="ren-justify" rows="3" style="resize:vertical;"></textarea>
+            <button type="submit">Submit Request</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Renewal Requests Table -->
+      <div class="section-box">
+        <h2>Renewal Requests</h2>
+        <div class="table-wrap"><table><thead><tr>
+          <th>ID</th><th>Software</th><th>License Key</th><th>Requested By</th><th>Date</th><th>Required By</th><th>Status</th><th>Approved By</th><th>Cost Est.</th>
+        </tr></thead><tbody id="renewal-body"><tr><td colspan="9" class="empty">Loading...</td></tr></tbody></table></div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="section-box">
+        <h2>Unread Notifications</h2>
+        <div class="table-wrap"><table><thead><tr>
+          <th>ID</th><th>Type</th><th>Message</th><th>License</th><th>Channel</th><th>Sent At</th>
+        </tr></thead><tbody id="notif-body"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody></table></div>
+      </div>
+
+      <!-- Audit Log -->
+      <div class="section-box">
+        <h2>Audit Log (Last 100)</h2>
+        <div class="table-wrap"><table><thead><tr>
+          <th>ID</th><th>Admin</th><th>Action</th><th>Entity</th><th>Entity ID</th><th>Old Value</th><th>New Value</th><th>Timestamp</th><th>IP</th>
+        </tr></thead><tbody id="audit-body"><tr><td colspan="9" class="empty">Loading...</td></tr></tbody></table></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="script.js"></script>
+</body>
+</html>
